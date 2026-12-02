@@ -1,0 +1,5 @@
+papers/
+txt/
+img/
+*.json
+__pycache__/

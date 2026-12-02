@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSC Business Studies Question Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1a1a;--main:#2b2b2b;--mut:#555;--line:#dcdcdc;--ground:#f7f7f7;--chip:#ececec;--O:#3f6594;--M:#a8703a;--F:#3f7a5c;--H:#6d5a94;--ok:#1f6b45;--okbg:#e6f2ea;--bad:#9b2c22;--badbg:#f9e7e4}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--ground);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:#1d3a57}
+.top{background:var(--main);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.top h1{font-size:20px;font-weight:700}
+.top small{color:#cfcfcf;font-size:13px;margin-left:10px;font-family:Inter,sans-serif;font-weight:400}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #777;background:transparent;color:#fff}
+.tab[aria-current=page]{background:#e5e5e5;color:#1a1a1a;border-color:#e5e5e5;font-weight:600}
+.wrap{display:flex;gap:24px;padding:20px;max-width:1360px;margin:0 auto;align-items:flex-start}
+aside{flex:0 0 310px;min-width:0}
+main{flex:1 1 0;min-width:0}
+.sylbtn{display:none;width:100%;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;margin-bottom:12px;font-weight:600}
+.lab{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.tree{display:flex;flex-direction:column;gap:8px}
+.tbox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.trow{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:transparent;padding:8px 14px;min-height:40px;font-size:14px}
+.trow:hover{background:#f1f1f1}
+.trow.t{min-height:50px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px}
+.trow.s{padding-left:36px;font-weight:500}
+.trow.d{padding-left:52px;color:#333;font-size:13.5px;line-height:1.35}
+.trow.on{background:#e5e5e5;font-weight:600}
+.trow .c{margin-left:auto;color:var(--mut);font-size:13px;font-weight:400;padding-left:8px}
+.dot{width:12px;height:12px;border-radius:3px;flex:none}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#fff;border:1px solid #bdbdbd;border-radius:10px}
+.search input{flex:1;border:0;outline:0;background:transparent;min-width:0}
+.search:focus-within,select:focus-visible,button:focus-visible{outline:2px solid #1d3a57;outline-offset:2px}
+select{min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #bdbdbd;background:#fff;max-width:100%}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:14px}
+.head h2{font-size:24px}
+.head span{color:var(--mut);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;margin-bottom:10px}
+.meta b{font-size:14px}
+.chip{padding:3px 9px;border-radius:999px;background:var(--chip);color:#333;white-space:nowrap}
+.chip.v{background:#e3ebf3;color:#1d3a57}
+.chip.tg{border:1px solid var(--line);background:#fff;white-space:normal;cursor:pointer;text-align:left;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.chip.warn{background:#fbefd5;color:#6a4a00}
+.qt p{margin:0 0 8px}
+.qt .pre{color:#333}
+.qimg{max-width:100%;height:auto;display:block;margin:4px 0 10px;border:1px solid #eee;border-radius:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.opt{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff;text-align:left;width:100%}
+.opt.ok{border:2px solid var(--ok);background:var(--okbg)}
+.opt.bad{border:2px solid var(--bad);background:var(--badbg)}
+.letters .opt{text-align:center;font-weight:600}
+.part{display:flex;gap:10px;padding:8px 0;border-top:1px solid #eee}
+.part.dim{opacity:.55}
+.part .pl{font-weight:600;flex:none;width:28px}
+.part .pm{margin-left:auto;flex:none;font-weight:600;font-size:14px;white-space:nowrap;padding-left:8px}
+.part .pb{flex:1;min-width:0}
+.part .pb p{margin:0 0 4px}
+.sub{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--main);background:#fff;color:var(--main);font-weight:500}
+.btn.p{background:var(--main);color:#fff}
+.btn.added{background:var(--okbg);border-color:var(--ok);color:#12432b}
+.btn.sm{min-height:36px;font-size:14px;padding:0 10px}
+.mg{margin-top:10px;background:#fafafa;border:1px solid #e6e6e6;border-radius:8px;padding:12px;overflow-x:auto}
+.mg h4{margin:0 0 6px;font-size:14px}
+.mg pre{margin:0 0 12px;font-family:Inter,sans-serif;font-size:13.5px;white-space:pre-wrap;line-height:1.45}
+.note{font-size:13.5px;color:#6a4a00;background:#fbefd5;border-radius:8px;padding:8px 10px;margin-top:8px}
+.empty{padding:40px 20px;text-align:center;color:var(--mut);background:#fff;border:1px dashed #bbb;border-radius:12px}
+.more{display:block;margin:10px auto 30px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.row label.ck{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:15px;min-height:44px}
+.row input[type=text]{min-height:44px;padding:0 12px;border:1px solid #bdbdbd;border-radius:10px;min-width:240px}
+.row input[type=checkbox]{width:20px;height:20px}
+.wsitem{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid #eee}
+.wsitem .wb{flex:1;min-width:0}
+.wsitem .wa{display:flex;gap:6px;flex:none}
+.quiz{max-width:720px;margin:0 auto}
+.bar{height:8px;background:#ddd;border-radius:4px;margin:10px 0 16px}
+.bar div{height:8px;background:var(--main);border-radius:4px}
+.qopt{display:flex;gap:12px;align-items:center;min-height:54px;padding:8px 16px;border-radius:12px;border:2px solid #c4c4c4;background:#fff;text-align:left;width:100%;margin-bottom:10px;font-size:16px}
+.qopt.ok{border-color:var(--ok);background:var(--okbg)}
+.qopt.bad{border-color:var(--bad);background:var(--badbg)}
+.qopt span.r{margin-left:auto;font-weight:600;font-size:14px}
+.score{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700}
+.status{font-size:14px;color:var(--mut)}
+footer{max-width:1360px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-size:13px}
+[hidden]{display:none!important}
+@media (max-width:900px){
+.wrap{flex-direction:column;padding:14px}
+aside{flex:none;width:100%}
+.sylbtn{display:block}
+aside .inner{display:none}
+aside.open .inner{display:block}
+.opts{grid-template-columns:minmax(0,1fr)}
+.letters{grid-template-columns:repeat(4,minmax(0,1fr))}
+.head h2{font-size:20px}
+.top h1{font-size:18px}
+.top small{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Business Studies Question Bank<small id="tot">HSC 2012–2026</small></h1>
+<nav class="tabs" aria-label="Views">
+<button class="tab" data-view="browse">Browse</button>
+<button class="tab" data-view="quiz">Quiz</button>
+<button class="tab" data-view="worksheet">Worksheet (<span id="wsn">0</span>)</button>
+</nav>
+</header>
+
+<div id="v-browse" class="wrap">
+<aside id="aside">
+<button class="sylbtn" id="sylbtn" aria-expanded="false">Syllabus: <span id="sylcur">All topics</span> ▾</button>
+<div class="inner">
+<p class="lab">Syllabus</p>
+<div class="tree" id="tree"></div>
+</div>
+</aside>
+<main>
+<div class="filters">
+<label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input id="f-q" type="search" placeholder="Search question text" aria-label="Search question text"></label>
+<select id="f-year" aria-label="Year"></select>
+<select id="f-sec" aria-label="Section">
+<option value="">All sections</option><option value="I">Multiple choice</option><option value="II">Short answer</option><option value="III">Business report</option><option value="IV">Extended response</option></select>
+<select id="f-verb" aria-label="Directive verb"></select>
+<select id="f-marks" aria-label="Marks">
+<option value="">Any marks</option><option value="1-1">1 mark</option><option value="2-3">2–3 marks</option><option value="4-6">4–6 marks</option><option value="7-19">7–12 marks</option><option value="20-20">20 marks</option></select>
+<select id="f-sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+<button class="btn sm" id="f-clear">Clear</button>
+</div>
+<div class="head"><h2 id="crumb">All questions</h2><span id="count"></span></div>
+<div id="list"></div>
+<button class="btn more" id="more" hidden>Show more</button>
+</main>
+</div>
+
+<div id="v-quiz" class="wrap" hidden><main><div class="quiz" id="quiz"></div></main></div>
+
+<div id="v-worksheet" class="wrap" hidden><main>
+<div class="panel">
+<div class="head"><h2>Worksheet</h2><span id="wsum"></span></div>
+<div class="row">
+<label>Title<input type="text" id="ws-title" value="HSC Business Studies practice questions"></label>
+<label class="ck"><input type="checkbox" id="ws-lines" checked>Answer lines</label>
+<label class="ck"><input type="checkbox" id="ws-key">Answers and marking guidelines at the end</label>
+</div>
+<div class="acts">
+<button class="btn p" id="ws-doc">Download for Word (.docx)</button>
+<button class="btn" id="ws-html">Download printable page (.html)</button>
+<button class="btn" id="ws-print" hidden>Print</button>
+<button class="btn" id="ws-copy">Copy as text</button>
+<button class="btn" id="ws-clear">Remove all</button>
+<span class="status" id="ws-status" role="status"></span>
+</div>
+</div>
+<div class="panel" id="wslist"></div>
+</main></div>
+
+<footer>Questions and marking guidelines © NSW Education Standards Authority (NESA) for and on behalf of the Crown in right of the State of New South Wales. Syllabus dot-point and directive-verb tags are teacher-added and are not NESA's.</footer>
+
+<script>
+const TAX={"O": ["Operations", {"O1": ["Role of operations management", {"O1a": "Strategic role – cost leadership, good/service differentiation", "O1b": "Goods and/or services in different industries", "O1c": "Interdependence with other key business functions"}], "O2": ["Influences", {"O2a": "Globalisation, technology, quality expectations, cost-based competition, government policies, legal regulation, environmental sustainability", "O2b": "Corporate social responsibility"}], "O3": ["Operations processes", {"O3a": "Inputs – transformed and transforming resources", "O3b": "Transformation – volume, variety, variation in demand, visibility", "O3c": "Sequencing and scheduling – Gantt charts, critical path analysis", "O3d": "Technology, task design and process layout", "O3e": "Monitoring, control and improvement", "O3f": "Outputs – customer service, warranties"}], "O4": ["Operations strategies", {"O4a": "Performance objectives", "O4b": "New product or service design and development", "O4c": "Supply chain management – logistics, e-commerce, global sourcing", "O4d": "Outsourcing", "O4e": "Technology – leading edge, established", "O4f": "Inventory management – LIFO, FIFO, JIT", "O4g": "Quality management – control, assurance, improvement", "O4h": "Overcoming resistance to change", "O4i": "Global factors – global sourcing, economies of scale, scanning and learning, R&D"}]}], "M": ["Marketing", {"M1": ["Role of marketing", {"M1a": "Strategic role of marketing goods and services", "M1b": "Interdependence with other key business functions", "M1c": "Production, selling, marketing approaches", "M1d": "Types of markets"}], "M2": ["Influences on marketing", {"M2a": "Factors influencing customer choice", "M2b": "Consumer laws", "M2c": "Ethical – truth and accuracy in advertising, products that may damage health, fair competition, sugging"}], "M3": ["Marketing process", {"M3a": "Situational analysis – SWOT, product life cycle", "M3b": "Market research", "M3c": "Establishing market objectives", "M3d": "Identifying target markets", "M3e": "Developing marketing strategies", "M3f": "Implementation, monitoring and controlling"}], "M4": ["Marketing strategies", {"M4a": "Market segmentation, product/service differentiation and positioning", "M4b": "Products – branding, packaging", "M4c": "Price – pricing methods, strategies, price and quality interaction", "M4d": "Promotion – promotion mix, communication process", "M4e": "Place/distribution", "M4f": "People, processes and physical evidence", "M4g": "E-marketing", "M4h": "Global marketing"}]}], "F": ["Finance", {"F1": ["Role of financial management", {"F1a": "Strategic role of financial management", "F1b": "Objectives of financial management", "F1c": "Interdependence with other key business functions"}], "F2": ["Influences on financial management", {"F2a": "Internal sources of finance – retained profits", "F2b": "External sources of finance – debt", "F2c": "External sources of finance – equity", "F2d": "Financial institutions", "F2e": "Influence of government – ASIC, company taxation", "F2f": "Global market influences"}], "F3": ["Processes of financial management", {"F3a": "Planning and implementing – needs, budgets, record systems, risks, controls", "F3b": "Debt and equity financing; matching terms and source of finance", "F3c": "Monitoring and controlling – cash flow statement, income statement, balance sheet", "F3d": "Financial ratios and comparative ratio analysis", "F3e": "Limitations of financial reports", "F3f": "Ethical issues related to financial reports"}], "F4": ["Financial management strategies", {"F4a": "Cash flow management", "F4b": "Working capital management", "F4c": "Profitability management", "F4d": "Global financial management"}]}], "H": ["Human resources", {"H1": ["Role of human resource management", {"H1a": "Strategic role of human resources", "H1b": "Interdependence with other key business functions", "H1c": "Outsourcing – HR functions, using contractors"}], "H2": ["Key influences", {"H2a": "Stakeholders", "H2b": "Legal – employment contracts, WHS and workers compensation, antidiscrimination and EEO", "H2c": "Economic", "H2d": "Technological", "H2e": "Social – changing work patterns, living standards", "H2f": "Ethics and corporate social responsibility"}], "H3": ["Processes of human resource management", {"H3a": "Acquisition", "H3b": "Development", "H3c": "Maintenance", "H3d": "Separation"}], "H4": ["Strategies in human resource management", {"H4a": "Leadership style", "H4b": "Job design", "H4c": "Recruitment", "H4d": "Training and development", "H4e": "Performance management", "H4f": "Rewards", "H4g": "Global – costs, skills, supply", "H4h": "Workplace disputes"}], "H5": ["Effectiveness of human resource management", {"H5a": "Indicators – corporate culture, benchmarking, staff turnover, absenteeism, accidents, disputation, worker satisfaction"}]}]};
+const LINKS={"2012": "https://www.boardofstudies.nsw.edu.au/hsc_exams/hsc2012exams/index.html", "2015": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2015", "2016": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2016", "2017": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2017", "2018": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2018", "2019": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2019", "2020": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2020", "2021": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2021", "2022": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2022", "2023": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2023", "2024": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2024", "2025": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2025", "2026": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2026"};
+const SEC={I:'Multiple choice',II:'Short answer',III:'Business report',IV:'Extended response'};
+const TOPIC={O:'Operations',M:'Marketing',F:'Finance',H:'Human resources'};
+let Q=[],byId={},S={tag:'',q:'',year:'',sec:'',verb:'',marks:'',sort:'new',limit:40},WS=[],open={};
+const $=(s,r=document)=>r.querySelector(s);
+function el(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}for(const k of kids.flat(Infinity)){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(k))}return e}
+function tagName(t){const T=TAX[t[0]];if(t.length===2)return T[1][t][0]+' (whole section)';const s=T[1][t.slice(0,2)];return s[1][t]}
+function tagPath(t){if(!t)return'All questions';const T=TAX[t[0]];if(t.length===1)return T[0];const s=T[1][t.slice(0,2)];if(t.length===2)return T[0]+' › '+s[0];return T[0]+' › '+s[0]+' › '+s[1][t].split(' – ')[0]}
+function qTags(q){return q.parts?[...new Set(q.parts.flatMap(p=>p.tags))]:q.tags}
+function tagMatch(t,f){if(!f)return true;if(f.length===1)return t[0]===f;if(f.length===2)return t.slice(0,2)===f;return t===f||t===f.slice(0,2)}
+function qVerbs(q){return q.parts?[...new Set(q.parts.flatMap(p=>p.verbs))]:(q.verbs||[])}
+function qText(q){return [q.text,q.pre,...(q.parts||[]).map(p=>p.text),...Object.values(q.opts||{})].filter(Boolean).join(' ')}
+function paras(t,cls){return (t||'').split('\n').filter(Boolean).map(x=>el('p',{class:cls,text:x}))}
+function inMarks(m,r){if(!r)return true;const[a,b]=r.split('-').map(Number);return m>=a&&m<=b}
+
+function matches(q){
+ if(S.year&&q.y!=S.year)return false;
+ if(S.sec&&q.sec!==S.sec)return false;
+ if(S.tag&&!qTags(q).some(t=>tagMatch(t,S.tag)))return false;
+ if(S.verb&&!qVerbs(q).includes(S.verb))return false;
+ if(S.marks){const ms=q.parts?q.parts.map(p=>p.marks):[q.marks];if(!ms.some(m=>inMarks(m,S.marks)))return false}
+ if(S.q){const hay=q._s;for(const w of S.q.toLowerCase().split(/\s+/).filter(Boolean))if(!hay.includes(w))return false}
+ return true}
+function partHit(p){return (!S.tag||p.tags.some(t=>tagMatch(t,S.tag)))&&(!S.verb||p.verbs.includes(S.verb))&&inMarks(p.marks,S.marks)}
+
+function buildTree(){
+ const cnt={};const bump=k=>cnt[k]=(cnt[k]||0)+1;
+ for(const q of Q){const ks=new Set();for(const t of qTags(q)){ks.add(t[0]);ks.add(t.slice(0,2));if(t.length===3)ks.add(t)}ks.forEach(bump)}
+ const tree=$('#tree');tree.textContent='';
+ tree.append(el('div',{class:'tbox'},el('button',{class:'trow t'+(S.tag===''?' on':''),onclick:()=>setTag('')},'All questions',el('span',{class:'c',text:Q.length}))));
+ for(const T in TAX){
+  const box=el('div',{class:'tbox'});const isOpen=open[T]||S.tag[0]===T;
+  box.append(el('button',{class:'trow t'+(S.tag===T?' on':''),'aria-expanded':String(!!isOpen),onclick:()=>{open[T]=!(open[T]||S.tag[0]===T)||S.tag!==T;setTag(T)}},el('span',{class:'dot',style:'background:var(--'+T+')'}),TAX[T][0],el('span',{class:'c',text:cnt[T]||0})));
+  if(isOpen)for(const s in TAX[T][1]){
+   box.append(el('button',{class:'trow s'+(S.tag===s?' on':''),onclick:()=>setTag(s)},TAX[T][1][s][0],el('span',{class:'c',text:cnt[s]||0})));
+   if(S.tag.slice(0,2)===s)for(const d in TAX[T][1][s][1])box.append(el('button',{class:'trow d'+(S.tag===d?' on':''),onclick:()=>setTag(d)},TAX[T][1][s][1][d],el('span',{class:'c',text:cnt[d]||0})));
+  }
+  tree.append(box)}
+ $('#sylcur').textContent=tagPath(S.tag)}
+function setTag(t){S.tag=t;S.limit=40;buildTree();render();if(t.length===3||t===''){$('#aside').classList.remove('open');$('#sylbtn').setAttribute('aria-expanded','false')}}
+
+function tagChips(tags){return tags.map(t=>el('button',{class:'chip tg',title:'Show all questions for this dot point',onclick:()=>{setTag(t);scrollTo({top:0})}},el('span',{class:'dot',style:'width:9px;height:9px;background:var(--'+t[0]+')'}),tagName(t).split(' – ')[0]))}
+function addBtn(q){const on=WS.includes(q.id);return el('button',{class:'btn'+(on?' added':' p'),onclick:e=>{toggleWS(q.id);e.currentTarget.replaceWith(addBtn(q))}},on?'Added ✓ (remove)':'Add to worksheet')}
+function mgBlock(q){const box=el('div',{class:'mg'});
+ if(q.parts)for(const p of q.parts){box.append(el('h4',{text:'Question '+q.n+' ('+p.p+')'}),el('pre',{text:p.mg||'Not available.'}))}
+ else box.append(el('pre',{text:q.mg||'Not available.'}));
+ if(LINKS[q.y])box.append(el('a',{href:LINKS[q.y],target:'_blank',rel:'noopener',text:q.y+' exam pack and marking feedback on the NESA site'}));
+ return box}
+function card(q){
+ const c=el('article',{class:'card'});
+ const meta=el('div',{class:'meta'},el('b',{text:q.y+' · Q'+q.n}),el('span',{class:'chip',text:SEC[q.sec]}),el('span',{class:'chip',text:q.marks+(q.marks===1?' mark':' marks')}));
+ if(!q.parts)for(const v of qVerbs(q))meta.append(el('span',{class:'chip v',text:v}));
+ if(q.noquiz)meta.append(el('span',{class:'chip warn',text:'Flagged by NESA'}));
+ c.append(meta);
+ const body=el('div',{class:'qt'});
+ if(q.img)body.append(el('img',{class:'qimg',loading:'lazy',src:'img/'+q.id+'.png',alt:'Question '+q.n+' from the '+q.y+' paper: '+(q.text||q.pre||'see parts below').slice(0,180)}));
+ if(q.sec==='I'){
+  if(!q.img)body.append(...paras(q.text));
+  const o=el('div',{class:'opts'+(q.img?' letters':'')});
+  for(const k of 'ABCD')o.append(el('div',{class:'opt','data-k':k},el('b',{text:k+(q.img?'':'. ')}),q.img?'':(q.opts[k]||'')));
+  body.append(o);c.append(body);
+  if(!q.parts)c.append(el('div',{class:'sub'},tagChips(q.tags)));
+  const note=el('div',{class:'note',hidden:true,text:q.note||''});
+  const show=el('button',{class:'btn',onclick:()=>{const on=show.dataset.on!=='1';show.dataset.on=on?'1':'';show.textContent=on?'Hide answer':'Show answer';o.querySelectorAll('.opt').forEach(x=>x.classList.toggle('ok',on&&q.ans.includes(x.dataset.k)));if(q.note)note.hidden=!on}},'Show answer');
+  c.append(el('div',{class:'acts'},show,addBtn(q)),note);
+ }else{
+  if(!q.img)body.append(...paras(q.pre,'pre'));
+  c.append(body);
+  if(q.parts){for(const p of q.parts){const hit=partHit(p);
+   c.append(el('div',{class:'part'+(hit?'':' dim')},el('span',{class:'pl',text:'('+p.p+')'}),el('div',{class:'pb'},q.img?null:paras(p.text),el('div',{class:'sub'},p.verbs.map(v=>el('span',{class:'chip v',text:v})),tagChips(p.tags))),el('span',{class:'pm',text:p.marks+(p.marks===1?' mark':' marks')})))}}
+  else c.append(el('div',{class:'sub'},tagChips(q.tags)));
+  let mg=null;const b=el('button',{class:'btn',onclick:()=>{if(mg){mg.remove();mg=null;b.textContent='Marking guidelines'}else{mg=mgBlock(q);c.append(mg);b.textContent='Hide marking guidelines'}}},'Marking guidelines');
+  c.append(el('div',{class:'acts'},b,addBtn(q)));
+ }
+ return c}
+function render(){
+ let r=Q.filter(matches);r.sort((a,b)=>S.sort==='new'?(b.y-a.y||a.n-b.n):(a.y-b.y||a.n-b.n));
+ $('#crumb').textContent=tagPath(S.tag);
+ const wm=r.filter(q=>q.sec!=='I').reduce((s,q)=>s+(q.parts?q.parts.filter(partHit).reduce((a,p)=>a+p.marks,0):q.marks),0);
+ $('#count').textContent=r.length+(r.length===1?' question':' questions')+' · '+r.filter(q=>q.sec==='I').length+' multiple choice · '+wm+' written marks';
+ const list=$('#list');list.textContent='';
+ if(!r.length)list.append(el('div',{class:'empty',text:'No questions match these filters. Try clearing a filter or choosing a broader part of the syllabus.'}));
+ r.slice(0,S.limit).forEach(q=>list.append(card(q)));
+ $('#more').hidden=r.length<=S.limit;$('#more').textContent='Show more ('+(r.length-S.limit)+' left)'}
+
+/* worksheet */
+function saveWS(){try{localStorage.setItem('bsqb-ws',JSON.stringify(WS))}catch(e){}$('#wsn').textContent=WS.length}
+function toggleWS(id){const i=WS.indexOf(id);if(i<0)WS.push(id);else WS.splice(i,1);saveWS()}
+function renderWS(){
+ const box=$('#wslist');box.textContent='';const qs=WS.map(i=>byId[i]).filter(Boolean);
+ const marks=qs.reduce((s,q)=>s+q.marks,0);
+ $('#wsum').textContent=qs.length+(qs.length===1?' question':' questions')+' · '+marks+' marks · about '+Math.round(marks*1.8)+' minutes';
+ if(!qs.length){box.append(el('div',{class:'empty',text:'No questions yet. In Browse, choose "Add to worksheet" on any question.'}));return}
+ qs.forEach((q,i)=>{
+  const mv=d=>()=>{const j=i+d;if(j<0||j>=WS.length)return;[WS[i],WS[j]]=[WS[j],WS[i]];saveWS();renderWS()};
+  box.append(el('div',{class:'wsitem'},el('b',{text:(i+1)+'.'}),el('div',{class:'wb'},el('div',{class:'meta'},el('b',{text:q.y+' · Q'+q.n}),el('span',{class:'chip',text:SEC[q.sec]}),el('span',{class:'chip',text:q.marks+(q.marks===1?' mark':' marks')})),el('div',{text:(q.text||q.pre||(q.parts&&q.parts[0].text)||'').split('\n')[0].slice(0,220)})),
+   el('div',{class:'wa'},el('button',{class:'btn sm','aria-label':'Move up',onclick:mv(-1)},'↑'),el('button',{class:'btn sm','aria-label':'Move down',onclick:mv(1)},'↓'),el('button',{class:'btn sm',onclick:()=>{toggleWS(q.id);renderWS()}},'Remove'))))})}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ph=t=>(t||'').split('\n').filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('');
+async function dataUrl(id){const r=await fetch('img/'+id+'.png');const b=await r.blob();return await new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=rej;f.readAsDataURL(b)})}
+function linesHtml(m){const n=Math.min(Math.max(m*2,3),28);return '<div class="lines">'+'<p class="ln">&nbsp;</p>'.repeat(n)+'</div>'}
+async function wsHtml(){
+ const qs=WS.map(i=>byId[i]).filter(Boolean),lines=$('#ws-lines').checked,key=$('#ws-key').checked,title=$('#ws-title').value||'Worksheet';
+ const total=qs.reduce((s,q)=>s+q.marks,0);let h='',k='';
+ for(let i=0;i<qs.length;i++){const q=qs[i];
+  h+='<div class="q"><h3>Question '+(i+1)+' <span class="m">('+q.marks+(q.marks===1?' mark':' marks')+')</span> <span class="src">'+q.y+' HSC Q'+q.n+'</span></h3>';
+  if(q.img){h+='<p><img src="'+await dataUrl(q.id)+'" alt="Question" style="max-width:100%" width="620"></p>'}
+  if(q.sec==='I'){if(!q.img){h+=ph(q.text);for(const o of 'ABCD')h+='<p class="o">'+o+'. '+esc(q.opts[o])+'</p>'}
+   k+='<p><b>Question '+(i+1)+'</b> ('+q.y+' Q'+q.n+'): '+esc(q.ans.join(' or '))+(q.note?' — '+esc(q.note):'')+'</p>'}
+  else{if(!q.img)h+=ph(q.pre);
+   if(q.parts){for(const p of q.parts){if(!q.img)h+='<div class="p"><b>('+p.p+')</b> '+ph(p.text).replace(/^<p>/,'<span>').replace(/<\/p>/,'</span>')+' <span class="m">'+p.marks+'</span></div>';if(lines)h+=(q.img?'<p><b>('+p.p+')</b></p>':'')+linesHtml(p.marks);k+='<p><b>Question '+(i+1)+' ('+p.p+')</b> ('+q.y+' Q'+q.n+')</p><pre>'+esc(p.mg)+'</pre>'}}
+   else{if(lines&&q.marks<20)h+=linesHtml(q.marks);else if(lines)h+='<p><i>Answer in a writing booklet.</i></p>';k+='<p><b>Question '+(i+1)+'</b> ('+q.y+' Q'+q.n+')</p><pre>'+esc(q.mg)+'</pre>'}}
+  h+='</div>'}
+ return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;max-width:720px;margin:24px auto;padding:0 16px;color:#000}h1{font-size:18pt;margin:0 0 4px}h2{font-size:14pt;margin-top:28px;page-break-before:always}h3{font-size:12pt;margin:22px 0 6px}.src{font-weight:normal;color:#555;font-size:10pt;float:right}.m{font-weight:bold}.p{margin:8px 0}.p .m{float:right}.o{margin:2px 0 2px 18px}.ln{border-bottom:1px solid #777;margin:0;height:26px}.q{page-break-inside:avoid}pre{white-space:pre-wrap;font-family:Arial,sans-serif;font-size:10.5pt}.foot{margin-top:30px;font-size:9pt;color:#555}</style></head><body><h1>'+esc(title)+'</h1><p>Name: ____________________________ &nbsp; Total marks: '+total+'</p>'+h+(key?'<h2>Answers and marking guidelines</h2>'+k:'')+'<p class="foot">Questions and marking guidelines © NSW Education Standards Authority.</p></body></html>'}
+function wsText(){const qs=WS.map(i=>byId[i]).filter(Boolean);let t=($('#ws-title').value||'Worksheet')+'\n\n';qs.forEach((q,i)=>{t+='Question '+(i+1)+' ('+q.marks+' marks) ['+q.y+' HSC Q'+q.n+']\n';if(q.img)t+='[This question has a table or diagram: see the '+q.y+' paper]\n';if(q.sec==='I'){t+=q.text+'\n';for(const o of 'ABCD')t+=o+'. '+q.opts[o]+'\n'}else{if(q.pre)t+=q.pre+'\n';for(const p of q.parts||[])t+='('+p.p+') '+p.text+' ['+p.marks+']\n'}t+='\n'});
+ if($('#ws-key').checked){t+='ANSWERS\n';qs.forEach((q,i)=>{if(q.sec==='I')t+=(i+1)+'. '+q.ans.join(' or ')+'\n'})}return t}
+let DL=null;
+function loadDocx(){return window.docx?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/docx.js';sc.onload=res;sc.onerror=()=>rej(new Error('Word export could not load'));document.head.append(sc)})}
+async function imgData(id){const r=await fetch('img/'+id+'.png');const buf=await r.arrayBuffer();const bm=await createImageBitmap(new Blob([buf]));const w=Math.min(600,bm.width*0.62);return{buf,w,h:w*bm.height/bm.width}}
+async function wsDocx(){
+ await loadDocx();const D=window.docx;
+ const qs=WS.map(i=>byId[i]).filter(Boolean),lines=$('#ws-lines').checked,key=$('#ws-key').checked,title=$('#ws-title').value||'Worksheet';
+ const total=qs.reduce((s,q)=>s+q.marks,0);const out=[],ans=[];
+ const P=(runs,o)=>new D.Paragraph(Object.assign({children:(Array.isArray(runs)?runs:[runs]).map(r=>typeof r==='string'?new D.TextRun(r):r),spacing:{after:120}},o||{}));
+ const B=t=>new D.TextRun({text:t,bold:true});
+ const text=(t,arr,o)=>(t||'').split('\n').filter(Boolean).forEach(x=>arr.push(P(x,o)));
+ const line=n=>{for(let i=0;i<n;i++)out.push(new D.Paragraph({children:[new D.TextRun(' ')],spacing:{before:160,after:0},border:{bottom:{style:D.BorderStyle.SINGLE,size:4,color:i%2?'777777':'787878',space:1}}}))};
+ out.push(new D.Paragraph({children:[new D.TextRun({text:title,bold:true,size:36})],spacing:{after:120}}),P('Name: ____________________________      Total marks: '+total));
+ for(let i=0;i<qs.length;i++){const q=qs[i];
+  out.push(new D.Paragraph({children:[new D.TextRun({text:'Question '+(i+1)+' ('+q.marks+(q.marks===1?' mark)':' marks)'),bold:true,size:26}),new D.TextRun({text:'    '+q.y+' HSC Q'+q.n,color:'555555',size:18})],spacing:{before:360,after:120},keepNext:true}));
+  if(q.img){const im=await imgData(q.id);out.push(new D.Paragraph({children:[new D.ImageRun({data:im.buf,transformation:{width:Math.round(im.w),height:Math.round(im.h)}})]}))}
+  if(q.sec==='I'){if(!q.img){text(q.text,out);for(const o of 'ABCD')out.push(P(o+'.  '+q.opts[o],{indent:{left:360},spacing:{after:60}}))}
+   ans.push(P([B('Question '+(i+1)+' '),'('+q.y+' Q'+q.n+'): '+q.ans.join(' or ')+(q.note?'. '+q.note:'')]))}
+  else{if(!q.img)text(q.pre,out);
+   if(q.parts){for(const p of q.parts){
+     if(!q.img){const ls=p.text.split('\n').filter(Boolean);out.push(P([B('('+p.p+')  '),ls[0]||'',new D.TextRun({text:'   ['+p.marks+(p.marks===1?' mark]':' marks]'),bold:true})],{spacing:{before:160,after:80}}));ls.slice(1).forEach(x=>out.push(P(x,{indent:{left:360}})))}
+     else if(lines)out.push(P([B('('+p.p+')')],{spacing:{before:160,after:0}}));
+     if(lines)line(Math.min(Math.max(p.marks*2,3),24));
+     ans.push(P([B('Question '+(i+1)+' ('+p.p+') '),'('+q.y+' Q'+q.n+')'],{spacing:{before:240,after:80}}));text(p.mg,ans,{spacing:{after:40}})}}
+   else{if(lines)out.push(P([new D.TextRun({text:'Answer in a writing booklet.',italics:true})]));ans.push(P([B('Question '+(i+1)+' '),'('+q.y+' Q'+q.n+')'],{spacing:{before:240,after:80}}));text(q.mg,ans,{spacing:{after:40}})}}}
+ if(key){out.push(new D.Paragraph({children:[new D.TextRun({text:'Answers and marking guidelines',bold:true,size:30})],pageBreakBefore:true,spacing:{after:200}}));out.push(...ans)}
+ out.push(P([new D.TextRun({text:'Questions and marking guidelines © NSW Education Standards Authority.',size:16,color:'555555'})],{spacing:{before:400}}));
+ const doc=new D.Document({styles:{default:{document:{run:{font:'Arial',size:22}}}},sections:[{properties:{page:{margin:{top:1000,bottom:1000,left:1100,right:1100}}},children:out}]});
+ return await D.Packer.toBlob(doc)}
+function dlMsg(e){const c=e&&e.code;if(c==='declined')return 'Download cancelled.';if(c==='host_unavailable'||c==='unavailable')return 'This app cannot save files here. Open the site in a web browser on a computer, or use "Copy as text".';return 'The file was not saved'+(e&&e.message?' ('+e.message+')':'')+'. You can use "Copy as text" instead.'}
+async function download(kind){const st=$('#ws-status');if(!WS.length){st.textContent='Add some questions first.';return}
+ if(!DL){st.textContent='Downloads are not available in this view. Use "Copy as text" instead.';return}
+ st.textContent='Preparing the file…';
+ try{const name=($('#ws-title').value||'worksheet').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').slice(0,60)||'worksheet';
+  const data=kind==='docx'?await wsDocx():new Blob([await wsHtml()],{type:'text/html'});
+  await DL.save({filename:name+'.'+kind,data});st.textContent='Saved.'}
+ catch(e){st.textContent=dlMsg(e)}}
+
+/* quiz */
+let Z=null;
+function quizStart(){const box=$('#quiz');box.textContent='';Z=null;
+ const pool=t=>Q.filter(q=>q.sec==='I'&&!q.noquiz&&(!t||q.tags.some(x=>tagMatch(x,t))));
+ const topic=el('select',{id:'z-topic','aria-label':'Topic'},el('option',{value:'',text:'All topics ('+pool('').length+')'}));
+ for(const T in TAX){topic.append(el('option',{value:T,text:TAX[T][0]+' ('+pool(T).length+')'}));for(const s in TAX[T][1])topic.append(el('option',{value:s,text:'   '+TAX[T][0]+': '+TAX[T][1][s][0]+' ('+pool(s).length+')'}))}
+ if(S.tag)topic.value=S.tag.slice(0,2);
+ const num=el('select',{id:'z-num','aria-label':'Number of questions'},[10,20,40].map(n=>el('option',{value:n,text:n+' questions'})),el('option',{value:999,text:'All available'}));
+ box.append(el('div',{class:'panel'},el('h2',{text:'Multiple-choice quiz'}),el('p',{text:'Past HSC multiple-choice questions in random order, marked against NESA\'s answer key.'}),el('div',{class:'row'},el('label',null,'Topic',topic),el('label',null,'Length',num)),el('div',{class:'acts'},el('button',{class:'btn p',onclick:()=>{const p=pool(topic.value);for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}Z={qs:p.slice(0,+num.value),i:0,score:0,wrong:[]};quizShow()}},'Start quiz'))))}
+function quizShow(){const box=$('#quiz');box.textContent='';
+ if(Z.i>=Z.qs.length){const pct=Z.qs.length?Math.round(100*Z.score/Z.qs.length):0;
+  const p=el('div',{class:'panel'},el('h2',{text:'Quiz complete'}),el('p',{class:'score',text:Z.score+' / '+Z.qs.length+' ('+pct+'%)'}));
+  if(Z.wrong.length){p.append(el('h3',{text:'Review these'}));for(const w of Z.wrong)p.append(el('div',{class:'wsitem'},el('div',{class:'wb'},el('div',{class:'meta'},el('b',{text:w.q.y+' · Q'+w.q.n}),el('span',{class:'chip',text:'You chose '+w.pick}),el('span',{class:'chip v',text:'Answer '+w.q.ans.join(' or ')})),el('div',{text:w.q.text.split('\n').pop()}),el('div',{class:'sub'},tagChips(w.q.tags)))))}
+  p.append(el('div',{class:'acts'},el('button',{class:'btn p',onclick:quizStart},'New quiz')));box.append(p);return}
+ const q=Z.qs[Z.i];let done=false;
+ const p=el('div',{class:'panel'},el('div',{class:'row',style:'justify-content:space-between'},el('b',{text:'Question '+(Z.i+1)+' of '+Z.qs.length}),el('span',{class:'status',text:'Score '+Z.score+' / '+Z.i})),el('div',{class:'bar',role:'img','aria-label':'Progress'},el('div',{style:'width:'+(100*Z.i/Z.qs.length)+'%'})));
+ if(q.img)p.append(el('img',{class:'qimg',src:'img/'+q.id+'.png',alt:'Question: '+q.text.slice(0,180)}));else p.append(el('div',{class:'qt'},paras(q.text)));
+ const fb=el('div',{class:'note',hidden:true,role:'status'});const next=el('button',{class:'btn p',hidden:true,onclick:()=>{Z.i++;quizShow()}},Z.i+1>=Z.qs.length?'See results':'Next question');
+ const btns={};
+ for(const k of 'ABCD'){btns[k]=el('button',{class:'qopt',onclick:()=>{if(done)return;done=true;const ok=q.ans.includes(k);if(ok)Z.score++;else Z.wrong.push({q,pick:k});
+   for(const a of q.ans){btns[a].classList.add('ok');btns[a].append(el('span',{class:'r',text:'Correct'}))}
+   if(!ok){btns[k].classList.add('bad');btns[k].append(el('span',{class:'r',text:'Your answer'}))}
+   fb.hidden=false;fb.textContent=(ok?'Correct. ':'Not quite. ')+'NESA\'s answer: '+q.ans.join(' or ')+'. '+(q.note||'')+' From the '+q.y+' HSC, Q'+q.n+'. Syllabus: '+q.tags.map(tagPath).join('; ')+'.';next.hidden=false;next.focus()}},el('b',{text:k+'.'}),q.img?'':el('span',{text:q.opts[k]}));p.append(btns[k])}
+ p.append(fb,el('div',{class:'acts'},next,el('button',{class:'btn',onclick:quizStart},'End quiz')));box.append(p)}
+
+/* routing */
+function show(v){if(!['browse','quiz','worksheet'].includes(v))v='browse';for(const n of ['browse','quiz','worksheet'])$('#v-'+n).hidden=n!==v;document.querySelectorAll('.tab').forEach(t=>t.dataset.view===v?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));if(v==='worksheet')renderWS();if(v==='quiz'&&!Z)quizStart();if(v==='browse')render()}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.view;show(t.dataset.view)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+async function init(){
+ try{const r=await fetch('data.json');Q=await r.json()}catch(e){$('#list').append(el('div',{class:'empty',text:'The question data could not be loaded. Reload the page to try again.'}));return}
+ for(const q of Q){byId[q.id]=q;q._s=qText(q).toLowerCase()+' '+q.y}
+ try{WS=(JSON.parse(localStorage.getItem('bsqb-ws'))||[]).filter(i=>byId[i])}catch(e){WS=[]}
+ $('#wsn').textContent=WS.length;$('#tot').textContent='HSC 2012–2026 · '+Q.length+' questions';
+ const ys=[...new Set(Q.map(q=>q.y))].sort((a,b)=>b-a);$('#f-year').append(el('option',{value:'',text:'All years'}),...ys.map(y=>el('option',{value:y,text:y})));
+ const vc={};for(const q of Q)for(const v of qVerbs(q))vc[v]=(vc[v]||0)+1;
+ $('#f-verb').append(el('option',{value:'',text:'All verbs'}),...Object.keys(vc).sort().map(v=>el('option',{value:v,text:v+' ('+vc[v]+')'})));
+ const bind=(id,k)=>$(id).addEventListener(id==='#f-q'?'input':'change',e=>{S[k]=e.target.value.trim();S.limit=40;render()});
+ bind('#f-q','q');bind('#f-year','year');bind('#f-sec','sec');bind('#f-verb','verb');bind('#f-marks','marks');bind('#f-sort','sort');
+ $('#f-clear').addEventListener('click',()=>{Object.assign(S,{q:'',year:'',sec:'',verb:'',marks:'',limit:40});for(const i of ['q','year','sec','verb','marks'])$('#f-'+i).value='';render()});
+ $('#more').addEventListener('click',()=>{S.limit+=40;render()});
+ $('#sylbtn').addEventListener('click',()=>{const o=$('#aside').classList.toggle('open');$('#sylbtn').setAttribute('aria-expanded',String(o))});
+ $('#ws-doc').addEventListener('click',()=>download('docx'));$('#ws-html').addEventListener('click',()=>download('html'));
+ $('#ws-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(wsText());$('#ws-status').textContent='Copied.'}catch(e){$('#ws-status').textContent='Copy was blocked by the browser.'}});
+ $('#ws-clear').addEventListener('click',()=>{WS=[];saveWS();renderWS()});
+ buildTree();show(location.hash.slice(1)||'browse');
+ if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d;if(!d){$('#ws-doc').hidden=true;$('#ws-html').hidden=true}}).catch(()=>{});
+ else{DL={save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=el('a',{href:u,download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
+  $('#ws-print').hidden=false;$('#ws-print').addEventListener('click',async()=>{const st=$('#ws-status');if(!WS.length){st.textContent='Add some questions first.';return}st.textContent='Preparing the page…';try{const f=el('iframe',{title:'Worksheet print view',style:'position:fixed;right:0;bottom:0;width:0;height:0;border:0'});f.srcdoc=await wsHtml();f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();st.textContent='';setTimeout(()=>f.remove(),60000)},300)};document.body.append(f)}catch(e){st.textContent='The print view could not be prepared.'}})}
+}
+init();
+</script>
+</body>
+</html>
