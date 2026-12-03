@@ -26,6 +26,21 @@ for q in D:
         if q["parts"]:
             r["parts"]=[{"p":p["p"],"text":norm(p["text"]),"marks":p["marks"],"tags":p["tags"],"verbs":p["verbs"],"mg":MG[y].get(f'{q["n"]}{p["p"]}',"")} for p in q["parts"]]
         else: r["mg"]=MG[y].get(str(q["n"]),"")
+    # skills: derived from tags, verbs, section and wording (shown on the Skills tab)
+    tg={t for p in q["parts"] for t in p["tags"]}|set(q["tags"]) if q["sec"]!="I" else set(q["tags"])
+    vb=set(r.get("verbs",[]))|{v for p in r.get("parts",[]) for v in p["verbs"]}
+    alltext=" ".join([q.get("text",""),q.get("pre","")]+[p["text"] for p in q.get("parts",[])])
+    sk=[]
+    numeric=sum(bool(re.fullmatch(r"[\$\d\s.,:%–-]+(days?|weeks?|hours?|units?|times|million)?",v.strip())) for v in q.get("opts",{}).values())
+    if "Calculate" in vb or re.search(r"\bcalculat",alltext,re.I) or numeric>=3: sk.append("calc")
+    if "F3d" in tg: sk.append("ratio")
+    if "F3c" in tg: sk.append("stmt")
+    if "O3c" in tg: sk.append("seq")
+    if q["sec"]=="IV" or re.search(r"business(es)? (that )?you have studied|specific business|case stud",alltext,re.I): sk.append("case")
+    if q["sec"]=="III": sk.append("report")
+    if vb&{"Evaluate","Assess","Justify","To what extent"}: sk.append("judge")
+    if vb&{"Recommend","Propose"}: sk.append("rec")
+    r["sk"]=sk
     out.append(r)
     if q["fig"]: shutil.copy(f"img/{q['id']}.png",f"../img/{q['id']}.png")
 with open("../data.json","w") as f:
@@ -36,5 +51,3 @@ h=open("../index.html",encoding="utf8").read()
 h=re.sub(r"const TAX=.*?;\nconst LINKS=.*?;\n",lambda m:"const TAX="+json.dumps(tags.TAX,ensure_ascii=False).replace("<","\\u003c")+";\nconst LINKS="+json.dumps(LINK)+";\n",h,count=1,flags=re.S)
 open("../index.html","w",encoding="utf8").write(h)
 print(len(out),os.path.getsize("../data.json"),len(os.listdir("../img")))
-import random
-for r in random.Random(3).sample(out,3): print(json.dumps(r,ensure_ascii=False)[:600])

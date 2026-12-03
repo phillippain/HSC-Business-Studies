@@ -108,6 +108,40 @@ aside.open .inner{display:block}
 .top h1{font-size:18px}
 .top small{display:none}
 }
+.ltabs{display:flex;gap:4px;background:#e5e5e5;border-radius:10px;padding:4px;margin-bottom:10px}
+.ltabs button{flex:1;min-height:40px;border:0;border-radius:7px;background:transparent;font-weight:500}
+.ltabs button[aria-selected=true]{background:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.ltabs .n{font-size:12px;color:var(--mut);margin-left:4px}
+.lhint{font-size:13px;color:var(--mut);margin:0 0 8px}
+.trow2{display:flex;align-items:center;gap:6px;padding:0 8px 0 6px;min-height:40px;font-size:14px}
+.trow2:hover{background:#f1f1f1}
+.trow2.t{min-height:50px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px}
+.trow2.s{padding-left:22px;font-weight:500}
+.trow2.d{padding-left:60px;font-size:13.5px;line-height:1.35;padding-top:6px;padding-bottom:6px}
+.trow2.on{background:#ececec}
+.trow2 label{flex:1;display:flex;align-items:center;gap:9px;min-width:0;cursor:pointer;min-height:36px}
+.trow2 input{width:18px;height:18px;flex:none;accent-color:#2b2b2b}
+.trow2 .c{color:var(--mut);font-size:13px;font-weight:400;font-family:Inter,sans-serif}
+.trow2 small{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
+.chev{flex:none;width:32px;height:36px;border:0;background:transparent;border-radius:6px;font-size:13px;color:#333}
+.chev:hover{background:#ddd}
+.types{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tog{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #bdbdbd;background:#fff;color:#555;font-weight:500}
+.tog[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.tog.only[aria-pressed=true]{background:#1d3a57;border-color:#1d3a57}
+.types .sep{width:1px;height:28px;background:#cfcfcf;margin:0 4px}
+.types .tl{font-size:13px;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:14px}
+.tools label{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 6px}
+.tools input{width:18px;height:18px;accent-color:#2b2b2b}
+.active{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.active:empty{display:none}
+.achip{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid #bdbdbd;background:#fff;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.achip b{font-weight:600}
+.tick{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px;min-height:36px;padding:0 4px;cursor:pointer}
+.tick input{width:20px;height:20px;accent-color:#2b2b2b}
+.card.sel{border-color:#2b2b2b;box-shadow:inset 3px 0 0 #2b2b2b}
+.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#e3ebf3;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -122,26 +156,44 @@ aside.open .inner{display:block}
 
 <div id="v-browse" class="wrap">
 <aside id="aside">
-<button class="sylbtn" id="sylbtn" aria-expanded="false">Syllabus: <span id="sylcur">All topics</span> ▾</button>
+<button class="sylbtn" id="sylbtn" aria-expanded="false">Choose syllabus, directive or skills <span id="sylcur"></span> ▾</button>
 <div class="inner">
-<p class="lab">Syllabus</p>
-<div class="tree" id="tree"></div>
+<div class="ltabs" role="tablist" aria-label="Ways to choose questions">
+<button role="tab" data-lt="syl">Syllabus<span class="n" id="n-syl"></span></button>
+<button role="tab" data-lt="dir">Directive<span class="n" id="n-dir"></span></button>
+<button role="tab" data-lt="sk">Skills<span class="n" id="n-sk"></span></button>
+</div>
+<div id="lpanel" role="tabpanel"></div>
 </div>
 </aside>
 <main>
+<div class="types" id="types" role="group" aria-label="Question types to show">
+<button class="tog" data-sec="I" aria-pressed="true">Multiple choice</button>
+<button class="tog" data-sec="II" aria-pressed="true">Short answer</button>
+<button class="tog" data-sec="III" aria-pressed="true">Business report</button>
+<button class="tog" data-sec="IV" aria-pressed="true">Extended response</button>
+<span class="sep" aria-hidden="true"></span><span class="tl">Only:</span>
+<button class="tog only" data-only="calc" aria-pressed="false">Calculations</button>
+<button class="tog only" data-only="fig" aria-pressed="false">Table, graph or diagram</button>
+</div>
 <div class="filters">
 <label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
 <input id="f-q" type="search" placeholder="Search question text" aria-label="Search question text"></label>
-<select id="f-year" aria-label="Year"></select>
-<select id="f-sec" aria-label="Section">
-<option value="">All sections</option><option value="I">Multiple choice</option><option value="II">Short answer</option><option value="III">Business report</option><option value="IV">Extended response</option></select>
-<select id="f-verb" aria-label="Directive verb"></select>
+<select id="f-from" aria-label="From year"></select>
 <select id="f-marks" aria-label="Marks">
 <option value="">Any marks</option><option value="1-1">1 mark</option><option value="2-3">2–3 marks</option><option value="4-6">4–6 marks</option><option value="7-19">7–12 marks</option><option value="20-20">20 marks</option></select>
 <select id="f-sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
-<button class="btn sm" id="f-clear">Clear</button>
+<button class="btn sm" id="f-clear">Reset all</button>
 </div>
+<div class="active" id="active" aria-label="Active filters"></div>
 <div class="head"><h2 id="crumb">All questions</h2><span id="count"></span></div>
+<div class="tools">
+<button class="btn sm" id="tickall">Select all</button>
+<button class="btn sm" id="untickall">Clear ticks</button>
+<label><input type="checkbox" id="hidedone">Hide selected</label>
+<button class="btn sm" id="rand">Random</button>
+<span class="status" id="tickn"></span>
+</div>
 <div id="list"></div>
 <button class="btn more" id="more" hidden>Show more</button>
 </main>
@@ -176,46 +228,85 @@ const TAX={"O": ["Operations", {"O1": ["Role of operations management", {"O1a": 
 const LINKS={"2012": "https://www.boardofstudies.nsw.edu.au/hsc_exams/hsc2012exams/index.html", "2015": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2015", "2016": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2016", "2017": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2017", "2018": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2018", "2019": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2019", "2020": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2020", "2021": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2021", "2022": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2022", "2023": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2023", "2024": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2024", "2025": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2025", "2026": "https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/business-studies/2026"};
 const SEC={I:'Multiple choice',II:'Short answer',III:'Business report',IV:'Extended response'};
 const TOPIC={O:'Operations',M:'Marketing',F:'Finance',H:'Human resources'};
-let Q=[],byId={},S={tag:'',q:'',year:'',sec:'',verb:'',marks:'',sort:'new',limit:40},WS=[],open={};
+let Q=[],byId={},WS=[],open={};
+const S={syl:new Set(),verbs:new Set(),skills:new Set(),secs:{I:true,II:true,III:true,IV:true},calc:false,fig:false,q:'',from:'',marks:'',sort:'new',limit:40,hide:false,random:null,ltab:'syl'};
+const SKILLS=[['ratio','Financial ratios','Calculating or interpreting liquidity, gearing, profitability and efficiency ratios'],['stmt','Reading financial statements','Cash flow statement, income statement, balance sheet'],['seq','Gantt charts and critical path','Sequencing and scheduling diagrams'],['case','Using a case study','Asks for a business you have studied, or an extended response'],['report','Writing a business report','Section III reports on a hypothetical business'],['judge','Making a judgement','Evaluate, Assess, Justify, To what extent'],['rec','Recommending strategies','Recommend or Propose a strategy for a business']];
 const $=(s,r=document)=>r.querySelector(s);
-function el(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}for(const k of kids.flat(Infinity)){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(k))}return e}
-function tagName(t){const T=TAX[t[0]];if(t.length===2)return T[1][t][0]+' (whole section)';const s=T[1][t.slice(0,2)];return s[1][t]}
+function el(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k==='checked'){e.checked=true}else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}for(const k of kids.flat(Infinity)){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(k))}return e}
+function tagName(t){const T=TAX[t[0]];if(t.length===1)return T[0];if(t.length===2)return T[1][t][0]+' (whole section)';const s=T[1][t.slice(0,2)];return s[1][t]}
 function tagPath(t){if(!t)return'All questions';const T=TAX[t[0]];if(t.length===1)return T[0];const s=T[1][t.slice(0,2)];if(t.length===2)return T[0]+' › '+s[0];return T[0]+' › '+s[0]+' › '+s[1][t].split(' – ')[0]}
 function qTags(q){return q.parts?[...new Set(q.parts.flatMap(p=>p.tags))]:q.tags}
 function tagMatch(t,f){if(!f)return true;if(f.length===1)return t[0]===f;if(f.length===2)return t.slice(0,2)===f;return t===f||t===f.slice(0,2)}
+function sylHit(tags){if(!S.syl.size)return true;for(const f of S.syl)if(tags.some(t=>tagMatch(t,f)))return true;return false}
 function qVerbs(q){return q.parts?[...new Set(q.parts.flatMap(p=>p.verbs))]:(q.verbs||[])}
 function qText(q){return [q.text,q.pre,...(q.parts||[]).map(p=>p.text),...Object.values(q.opts||{})].filter(Boolean).join(' ')}
 function paras(t,cls){return (t||'').split('\n').filter(Boolean).map(x=>el('p',{class:cls,text:x}))}
 function inMarks(m,r){if(!r)return true;const[a,b]=r.split('-').map(Number);return m>=a&&m<=b}
 
-function matches(q){
- if(S.year&&q.y!=S.year)return false;
- if(S.sec&&q.sec!==S.sec)return false;
- if(S.tag&&!qTags(q).some(t=>tagMatch(t,S.tag)))return false;
- if(S.verb&&!qVerbs(q).includes(S.verb))return false;
+function matches(q,ignoreHide){
+ if(!S.secs[q.sec])return false;
+ if(S.from&&q.y<+S.from)return false;
+ if(S.calc&&!q.sk.includes('calc'))return false;
+ if(S.fig&&!q.img)return false;
+ if(!sylHit(qTags(q)))return false;
+ if(S.verbs.size&&!qVerbs(q).some(v=>S.verbs.has(v)))return false;
+ if(S.skills.size&&!q.sk.some(k=>S.skills.has(k)))return false;
  if(S.marks){const ms=q.parts?q.parts.map(p=>p.marks):[q.marks];if(!ms.some(m=>inMarks(m,S.marks)))return false}
  if(S.q){const hay=q._s;for(const w of S.q.toLowerCase().split(/\s+/).filter(Boolean))if(!hay.includes(w))return false}
+ if(S.hide&&!ignoreHide&&WS.includes(q.id))return false;
  return true}
-function partHit(p){return (!S.tag||p.tags.some(t=>tagMatch(t,S.tag)))&&(!S.verb||p.verbs.includes(S.verb))&&inMarks(p.marks,S.marks)}
+function partHit(p){return sylHit(p.tags)&&(!S.verbs.size||p.verbs.some(v=>S.verbs.has(v)))&&inMarks(p.marks,S.marks)}
 
-function buildTree(){
- const cnt={};const bump=k=>cnt[k]=(cnt[k]||0)+1;
- for(const q of Q){const ks=new Set();for(const t of qTags(q)){ks.add(t[0]);ks.add(t.slice(0,2));if(t.length===3)ks.add(t)}ks.forEach(bump)}
- const tree=$('#tree');tree.textContent='';
- tree.append(el('div',{class:'tbox'},el('button',{class:'trow t'+(S.tag===''?' on':''),onclick:()=>setTag('')},'All questions',el('span',{class:'c',text:Q.length}))));
- for(const T in TAX){
-  const box=el('div',{class:'tbox'});const isOpen=open[T]||S.tag[0]===T;
-  box.append(el('button',{class:'trow t'+(S.tag===T?' on':''),'aria-expanded':String(!!isOpen),onclick:()=>{open[T]=!(open[T]||S.tag[0]===T)||S.tag!==T;setTag(T)}},el('span',{class:'dot',style:'background:var(--'+T+')'}),TAX[T][0],el('span',{class:'c',text:cnt[T]||0})));
-  if(isOpen)for(const s in TAX[T][1]){
-   box.append(el('button',{class:'trow s'+(S.tag===s?' on':''),onclick:()=>setTag(s)},TAX[T][1][s][0],el('span',{class:'c',text:cnt[s]||0})));
-   if(S.tag.slice(0,2)===s)for(const d in TAX[T][1][s][1])box.append(el('button',{class:'trow d'+(S.tag===d?' on':''),onclick:()=>setTag(d)},TAX[T][1][s][1][d],el('span',{class:'c',text:cnt[d]||0})));
-  }
-  tree.append(box)}
- $('#sylcur').textContent=tagPath(S.tag)}
-function setTag(t){S.tag=t;S.limit=40;buildTree();render();if(t.length===3||t===''){$('#aside').classList.remove('open');$('#sylbtn').setAttribute('aria-expanded','false')}}
+/* left column */
+function kids(c){if(c.length===1)return Object.keys(TAX[c][1]);if(c.length===2)return Object.keys(TAX[c[0]][1][c][1]);return[]}
+function covered(c){return S.syl.has(c)||S.syl.has(c.slice(0,2))||S.syl.has(c[0])}
+function hasSelBelow(c){for(const f of S.syl)if(f.length>c.length&&f.startsWith(c))return true;return false}
+function toggleSyl(c){
+ if(S.syl.has(c))S.syl.delete(c);
+ else if(covered(c)){let a=S.syl.has(c[0])?c[0]:c.slice(0,2);S.syl.delete(a);
+   while(a!==c){for(const k of kids(a))S.syl.add(k);a=c.slice(0,a.length+1);S.syl.delete(a)}}
+ else{for(const f of [...S.syl])if(f.startsWith(c))S.syl.delete(f);S.syl.add(c);
+   for(let up=c.slice(0,-1);up;up=up.slice(0,-1)){if(kids(up).every(k=>S.syl.has(k))){kids(up).forEach(k=>S.syl.delete(k));S.syl.add(up)}else break}}
+ changed()}
+function changed(){S.limit=40;S.random=null;renderLeft();render()}
+function row(cls,code,label,count,o){o=o||{};const on=o.on,id='cb-'+cls+'-'+code.replace(/\W/g,'_');
+ return el('div',{class:'trow2 '+cls+(on?' on':'')},o.chev,el('label',{for:id},el('input',{type:'checkbox',id,checked:on,onchange:o.toggle}),o.dot?el('span',{class:'dot',style:'background:var(--'+o.dot+')'}):null,el('span',null,label,o.sub?el('small',{text:o.sub}):null)),el('span',{class:'c',text:count}))}
+let CNT={},VC={},SC={};
+function renderLeft(){
+ document.querySelectorAll('.ltabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lt===S.ltab)));
+ $('#n-syl').textContent=S.syl.size?'('+S.syl.size+')':'';$('#n-dir').textContent=S.verbs.size?'('+S.verbs.size+')':'';$('#n-sk').textContent=S.skills.size?'('+S.skills.size+')':'';
+ const n=S.syl.size+S.verbs.size+S.skills.size;$('#sylcur').textContent=n?'('+n+' chosen)':'';
+ const P=$('#lpanel');P.textContent='';
+ if(S.ltab==='syl'){
+  P.append(el('p',{class:'lhint',text:'Tick any topics, sections or dot points. Nothing ticked shows everything.'}));
+  const tree=el('div',{class:'tree'});
+  for(const T in TAX){const box=el('div',{class:'tbox'});const isOpen=open[T]!==undefined?open[T]:hasSelBelow(T);
+   box.append(row('t',T,TAX[T][0],CNT[T]||0,{on:covered(T),dot:T,toggle:()=>toggleSyl(T),chev:el('button',{class:'chev','aria-expanded':String(!!isOpen),'aria-label':(isOpen?'Collapse ':'Expand ')+TAX[T][0],onclick:()=>{open[T]=!isOpen;renderLeft()}},isOpen?'▾':'▸')}));
+   if(isOpen)for(const s in TAX[T][1]){const sOpen=open[s]!==undefined?open[s]:hasSelBelow(s);
+    box.append(row('s',s,TAX[T][1][s][0],CNT[s]||0,{on:covered(s),toggle:()=>toggleSyl(s),chev:el('button',{class:'chev','aria-expanded':String(!!sOpen),'aria-label':(sOpen?'Collapse ':'Expand ')+TAX[T][1][s][0],onclick:()=>{open[s]=!sOpen;renderLeft()}},sOpen?'▾':'▸')}));
+    if(sOpen)for(const d in TAX[T][1][s][1])box.append(row('d',d,TAX[T][1][s][1][d],CNT[d]||0,{on:covered(d),toggle:()=>toggleSyl(d)}))}
+   tree.append(box)}
+  P.append(tree)}
+ else if(S.ltab==='dir'){
+  P.append(el('p',{class:'lhint',text:'Tick the directive verbs to show. Applies to written questions.'}));
+  const box=el('div',{class:'tbox'});
+  for(const v of Object.keys(VC).sort((a,b)=>VC[b]-VC[a]||a.localeCompare(b)))box.append(row('v',v,v,VC[v],{on:S.verbs.has(v),toggle:()=>{S.verbs.has(v)?S.verbs.delete(v):S.verbs.add(v);changed()}}));
+  P.append(box)}
+ else{
+  P.append(el('p',{class:'lhint',text:'Tick the skills to practise.'}));
+  const box=el('div',{class:'tbox'});
+  for(const [k,name,sub] of SKILLS)box.append(row('k',k,name,SC[k]||0,{on:S.skills.has(k),sub,toggle:()=>{S.skills.has(k)?S.skills.delete(k):S.skills.add(k);changed()}}));
+  P.append(box)}}
+function renderActive(){const A=$('#active');A.textContent='';
+ const chip=(kind,label,off)=>A.append(el('button',{class:'achip',title:'Remove this filter',onclick:()=>{off();changed()}},el('b',{text:kind}),label,el('span',{'aria-hidden':'true',text:'✕'})));
+ for(const c of [...S.syl].sort())chip('Syllabus',tagPath(c),()=>S.syl.delete(c));
+ for(const v of S.verbs)chip('Directive',v,()=>S.verbs.delete(v));
+ for(const k of S.skills)chip('Skill',SKILLS.find(x=>x[0]===k)[1],()=>S.skills.delete(k))}
 
-function tagChips(tags){return tags.map(t=>el('button',{class:'chip tg',title:'Show all questions for this dot point',onclick:()=>{setTag(t);scrollTo({top:0})}},el('span',{class:'dot',style:'width:9px;height:9px;background:var(--'+t[0]+')'}),tagName(t).split(' – ')[0]))}
-function addBtn(q){const on=WS.includes(q.id);return el('button',{class:'btn'+(on?' added':' p'),onclick:e=>{toggleWS(q.id);e.currentTarget.replaceWith(addBtn(q))}},on?'Added ✓ (remove)':'Add to worksheet')}
+function tagChips(tags){return tags.map(t=>el('button',{class:'chip tg',title:'Show only questions for this part of the syllabus',onclick:()=>{S.syl=new Set([t]);S.ltab='syl';open[t[0]]=true;open[t.slice(0,2)]=true;changed();scrollTo({top:0})}},el('span',{class:'dot',style:'width:9px;height:9px;background:var(--'+t[0]+')'}),tagName(t).split(' – ')[0]))}
+function tickBox(q,c){const on=WS.includes(q.id);if(on)c.classList.add('sel');
+ return el('label',{class:'tick'},el('input',{type:'checkbox',checked:on,'aria-label':'Select '+q.y+' question '+q.n+' for the worksheet',onchange:e=>{toggleWS(q.id);c.classList.toggle('sel',e.target.checked);tickCount();if(S.hide)render()}}),'Select')}
+function tickCount(){$('#tickn').textContent=WS.length?WS.length+' selected for the worksheet':''}
 function mgBlock(q){const box=el('div',{class:'mg'});
  if(q.parts)for(const p of q.parts){box.append(el('h4',{text:'Question '+q.n+' ('+p.p+')'}),el('pre',{text:p.mg||'Not available.'}))}
  else box.append(el('pre',{text:q.mg||'Not available.'}));
@@ -226,6 +317,7 @@ function card(q){
  const meta=el('div',{class:'meta'},el('b',{text:q.y+' · Q'+q.n}),el('span',{class:'chip',text:SEC[q.sec]}),el('span',{class:'chip',text:q.marks+(q.marks===1?' mark':' marks')}));
  if(!q.parts)for(const v of qVerbs(q))meta.append(el('span',{class:'chip v',text:v}));
  if(q.noquiz)meta.append(el('span',{class:'chip warn',text:'Flagged by NESA'}));
+ meta.append(tickBox(q,c));
  c.append(meta);
  const body=el('div',{class:'qt'});
  if(q.img)body.append(el('img',{class:'qimg',loading:'lazy',src:'img/'+q.id+'.png',alt:'Question '+q.n+' from the '+q.y+' paper: '+(q.text||q.pre||'see parts below').slice(0,180)}));
@@ -234,10 +326,10 @@ function card(q){
   const o=el('div',{class:'opts'+(q.img?' letters':'')});
   for(const k of 'ABCD')o.append(el('div',{class:'opt','data-k':k},el('b',{text:k+(q.img?'':'. ')}),q.img?'':(q.opts[k]||'')));
   body.append(o);c.append(body);
-  if(!q.parts)c.append(el('div',{class:'sub'},tagChips(q.tags)));
+  c.append(el('div',{class:'sub'},tagChips(q.tags)));
   const note=el('div',{class:'note',hidden:true,text:q.note||''});
   const show=el('button',{class:'btn',onclick:()=>{const on=show.dataset.on!=='1';show.dataset.on=on?'1':'';show.textContent=on?'Hide answer':'Show answer';o.querySelectorAll('.opt').forEach(x=>x.classList.toggle('ok',on&&q.ans.includes(x.dataset.k)));if(q.note)note.hidden=!on}},'Show answer');
-  c.append(el('div',{class:'acts'},show,addBtn(q)),note);
+  c.append(el('div',{class:'acts'},show),note);
  }else{
   if(!q.img)body.append(...paras(q.pre,'pre'));
   c.append(body);
@@ -245,18 +337,23 @@ function card(q){
    c.append(el('div',{class:'part'+(hit?'':' dim')},el('span',{class:'pl',text:'('+p.p+')'}),el('div',{class:'pb'},q.img?null:paras(p.text),el('div',{class:'sub'},p.verbs.map(v=>el('span',{class:'chip v',text:v})),tagChips(p.tags))),el('span',{class:'pm',text:p.marks+(p.marks===1?' mark':' marks')})))}}
   else c.append(el('div',{class:'sub'},tagChips(q.tags)));
   let mg=null;const b=el('button',{class:'btn',onclick:()=>{if(mg){mg.remove();mg=null;b.textContent='Marking guidelines'}else{mg=mgBlock(q);c.append(mg);b.textContent='Hide marking guidelines'}}},'Marking guidelines');
-  c.append(el('div',{class:'acts'},b,addBtn(q)));
+  c.append(el('div',{class:'acts'},b));
  }
  return c}
+function current(ignoreHide){const r=Q.filter(q=>matches(q,ignoreHide));r.sort((a,b)=>S.sort==='new'?(b.y-a.y||a.n-b.n):(a.y-b.y||a.n-b.n));return r}
 function render(){
- let r=Q.filter(matches);r.sort((a,b)=>S.sort==='new'?(b.y-a.y||a.n-b.n):(a.y-b.y||a.n-b.n));
- $('#crumb').textContent=tagPath(S.tag);
+ const r=current();renderActive();tickCount();
+ $('#crumb').textContent=S.syl.size===1&&!S.verbs.size&&!S.skills.size?tagPath([...S.syl][0]):(S.syl.size+S.verbs.size+S.skills.size?'Your selection':'All questions');
  const wm=r.filter(q=>q.sec!=='I').reduce((s,q)=>s+(q.parts?q.parts.filter(partHit).reduce((a,p)=>a+p.marks,0):q.marks),0);
  $('#count').textContent=r.length+(r.length===1?' question':' questions')+' · '+r.filter(q=>q.sec==='I').length+' multiple choice · '+wm+' written marks';
  const list=$('#list');list.textContent='';
- if(!r.length)list.append(el('div',{class:'empty',text:'No questions match these filters. Try clearing a filter or choosing a broader part of the syllabus.'}));
+ if(S.random&&byId[S.random]){
+  list.append(el('div',{class:'banner'},el('b',{text:'Random question from your selection'}),el('button',{class:'btn sm',onclick:pickRandom},'Another'),el('button',{class:'btn sm',onclick:()=>{S.random=null;render()}},'Back to the list')),card(byId[S.random]));
+  $('#more').hidden=true;return}
+ if(!r.length)list.append(el('div',{class:'empty',text:Object.values(S.secs).some(Boolean)?'No questions match. Try unticking a filter, switching a question type back on, or choosing "Reset all".':'Every question type is switched off. Turn at least one back on above.'}));
  r.slice(0,S.limit).forEach(q=>list.append(card(q)));
  $('#more').hidden=r.length<=S.limit;$('#more').textContent='Show more ('+(r.length-S.limit)+' left)'}
+function pickRandom(){const r=current();if(!r.length){S.random=null;render();return}let q;do{q=r[Math.floor(Math.random()*r.length)]}while(r.length>1&&q.id===S.random);S.random=q.id;render()}
 
 /* worksheet */
 function saveWS(){try{localStorage.setItem('bsqb-ws',JSON.stringify(WS))}catch(e){}$('#wsn').textContent=WS.length}
@@ -332,7 +429,7 @@ function quizStart(){const box=$('#quiz');box.textContent='';Z=null;
  const pool=t=>Q.filter(q=>q.sec==='I'&&!q.noquiz&&(!t||q.tags.some(x=>tagMatch(x,t))));
  const topic=el('select',{id:'z-topic','aria-label':'Topic'},el('option',{value:'',text:'All topics ('+pool('').length+')'}));
  for(const T in TAX){topic.append(el('option',{value:T,text:TAX[T][0]+' ('+pool(T).length+')'}));for(const s in TAX[T][1])topic.append(el('option',{value:s,text:'   '+TAX[T][0]+': '+TAX[T][1][s][0]+' ('+pool(s).length+')'}))}
- if(S.tag)topic.value=S.tag.slice(0,2);
+ if(S.syl.size===1)topic.value=[...S.syl][0].slice(0,2);
  const num=el('select',{id:'z-num','aria-label':'Number of questions'},[10,20,40].map(n=>el('option',{value:n,text:n+' questions'})),el('option',{value:999,text:'All available'}));
  box.append(el('div',{class:'panel'},el('h2',{text:'Multiple-choice quiz'}),el('p',{text:'Past HSC multiple-choice questions in random order, marked against NESA\'s answer key.'}),el('div',{class:'row'},el('label',null,'Topic',topic),el('label',null,'Length',num)),el('div',{class:'acts'},el('button',{class:'btn p',onclick:()=>{const p=pool(topic.value);for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}Z={qs:p.slice(0,+num.value),i:0,score:0,wrong:[]};quizShow()}},'Start quiz'))))}
 function quizShow(){const box=$('#quiz');box.textContent='';
@@ -358,21 +455,28 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
 async function init(){
  try{const r=await fetch('data.json');Q=await r.json()}catch(e){$('#list').append(el('div',{class:'empty',text:'The question data could not be loaded. Reload the page to try again.'}));return}
- for(const q of Q){byId[q.id]=q;q._s=qText(q).toLowerCase()+' '+q.y}
+ const bump=(o,k)=>o[k]=(o[k]||0)+1;
+ for(const q of Q){byId[q.id]=q;q.sk=q.sk||[];q._s=qText(q).toLowerCase()+' '+q.y;
+  const ks=new Set();for(const t of qTags(q)){ks.add(t[0]);ks.add(t.slice(0,2));if(t.length===3)ks.add(t)}ks.forEach(k=>bump(CNT,k));
+  for(const v of qVerbs(q))bump(VC,v);for(const k of q.sk)bump(SC,k)}
  try{WS=(JSON.parse(localStorage.getItem('bsqb-ws'))||[]).filter(i=>byId[i])}catch(e){WS=[]}
  $('#wsn').textContent=WS.length;$('#tot').textContent='HSC 2012–2026 · '+Q.length+' questions';
- const ys=[...new Set(Q.map(q=>q.y))].sort((a,b)=>b-a);$('#f-year').append(el('option',{value:'',text:'All years'}),...ys.map(y=>el('option',{value:y,text:y})));
- const vc={};for(const q of Q)for(const v of qVerbs(q))vc[v]=(vc[v]||0)+1;
- $('#f-verb').append(el('option',{value:'',text:'All verbs'}),...Object.keys(vc).sort().map(v=>el('option',{value:v,text:v+' ('+vc[v]+')'})));
- const bind=(id,k)=>$(id).addEventListener(id==='#f-q'?'input':'change',e=>{S[k]=e.target.value.trim();S.limit=40;render()});
- bind('#f-q','q');bind('#f-year','year');bind('#f-sec','sec');bind('#f-verb','verb');bind('#f-marks','marks');bind('#f-sort','sort');
- $('#f-clear').addEventListener('click',()=>{Object.assign(S,{q:'',year:'',sec:'',verb:'',marks:'',limit:40});for(const i of ['q','year','sec','verb','marks'])$('#f-'+i).value='';render()});
+ const ys=[...new Set(Q.map(q=>q.y))].sort((a,b)=>a-b);$('#f-from').append(el('option',{value:'',text:'All years'}),...ys.slice(1).map(y=>el('option',{value:y,text:'From '+y})));
+ const bind=(id,k)=>$(id).addEventListener(id==='#f-q'?'input':'change',e=>{S[k]=e.target.value.trim();S.limit=40;S.random=null;render()});
+ bind('#f-q','q');bind('#f-from','from');bind('#f-marks','marks');bind('#f-sort','sort');
+ document.querySelectorAll('.ltabs button').forEach(b=>b.addEventListener('click',()=>{S.ltab=b.dataset.lt;renderLeft()}));
+ document.querySelectorAll('#types .tog').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));if(b.dataset.sec)S.secs[b.dataset.sec]=on;else S[b.dataset.only]=on;S.limit=40;S.random=null;render()}));
+ $('#f-clear').addEventListener('click',()=>{S.syl.clear();S.verbs.clear();S.skills.clear();Object.assign(S,{secs:{I:true,II:true,III:true,IV:true},calc:false,fig:false,q:'',from:'',marks:'',hide:false});for(const i of ['q','from','marks'])$('#f-'+i).value='';$('#hidedone').checked=false;document.querySelectorAll('#types .tog').forEach(b=>b.setAttribute('aria-pressed',String(!!b.dataset.sec)));changed()});
+ $('#tickall').addEventListener('click',()=>{for(const q of current(true))if(!WS.includes(q.id))WS.push(q.id);saveWS();render()});
+ $('#untickall').addEventListener('click',()=>{WS=[];saveWS();render()});
+ $('#hidedone').addEventListener('change',e=>{S.hide=e.target.checked;S.limit=40;render()});
+ $('#rand').addEventListener('click',pickRandom);
  $('#more').addEventListener('click',()=>{S.limit+=40;render()});
  $('#sylbtn').addEventListener('click',()=>{const o=$('#aside').classList.toggle('open');$('#sylbtn').setAttribute('aria-expanded',String(o))});
  $('#ws-doc').addEventListener('click',()=>download('docx'));$('#ws-html').addEventListener('click',()=>download('html'));
  $('#ws-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(wsText());$('#ws-status').textContent='Copied.'}catch(e){$('#ws-status').textContent='Copy was blocked by the browser.'}});
  $('#ws-clear').addEventListener('click',()=>{WS=[];saveWS();renderWS()});
- buildTree();show(location.hash.slice(1)||'browse');
+ renderLeft();show(location.hash.slice(1)||'browse');
  if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d;if(!d){$('#ws-doc').hidden=true;$('#ws-html').hidden=true}}).catch(()=>{});
  else{DL={save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=el('a',{href:u,download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
   $('#ws-print').hidden=false;$('#ws-print').addEventListener('click',async()=>{const st=$('#ws-status');if(!WS.length){st.textContent='Add some questions first.';return}st.textContent='Preparing the page…';try{const f=el('iframe',{title:'Worksheet print view',style:'position:fixed;right:0;bottom:0;width:0;height:0;border:0'});f.srcdoc=await wsHtml();f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();st.textContent='';setTimeout(()=>f.remove(),60000)},300)};document.body.append(f)}catch(e){st.textContent='The print view could not be prepared.'}})}
